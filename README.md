@@ -1,54 +1,147 @@
-# Project Title
+# Тараканьи бега 
 
-Basic description of your project.
+Учебный проект по созданию игры «Тараканьи бега» на **C# / Windows Forms**.  
+Два игрока вводят свои имена, нажимают «СТАРТ», и их тараканы случайным образом бегут к финишу. Побеждает тот, кто первым достигнет правого края дорожки.
 
-## Instalation
+---
 
-Instructions on how to get a copy of the project and running on your local machine.
+## Содержание
 
-### Prerequisites
+- [Установка](#установка)
+- [Запуск](#запуск)
+- [Использование](#использование)
+- [Как это работает](#как-это-работает)
+- [Структура проекта](#структура-проекта)
+- [Технологии](#технологии)
+- [Публикация](#публикация)
+- [Документация](#документация)
+- [Благодарности](#благодарности)
 
-_A guide on how to install the tools needed for running the project._
+---
 
-Explain the process step by step.
+## Установка
 
-```bash
-Install something
-```
+### Необходимые условия
 
-## Usage
+- **ОС:** Windows 7 / 10 / 11
+- **Visual Studio 2019 или 2022** с компонентом «Разработка классических приложений .NET»
+- **.NET Framework 4.7.2** или выше
 
-Explain how to test the project and give some example.
+### Пошагово
 
-```bash
-Example
-```
+1. Склонируйте репозиторий:
+   ```bash
+   git clone https://github.com/Horick209/TTTTTTTT.git
+Откройте файл решения .sln в Visual Studio.
 
-## Deploy
+Дождитесь восстановления пакетов (если они есть).
 
-Describe the tools needed to deploy a new project.
+Нажмите кнопку «Пуск».
 
-## Technologies
+Запуск
+Запустите проект.
 
-_Name the technologies used in the project._ 
-* [Spring](https://spring.io/) - Framework Used.
-* [React](https://reactjs.org/) - UI Library.
-* [Hibernate](https://hibernate.org/) - ORM.
+Откроется окно «тараканьи бега».
 
-## Contributing
+<img width="816" height="801" alt="image" src="https://github.com/user-attachments/assets/849ada48-2584-420c-b4fa-5bc21fb49473" />
 
-Describe the steps to follow if someone wants to contribute to your project.
 
-## Documentation
+Введите имена игроков в два поля TextBox.
 
-Specify [where](https://es.wikipedia.org/wiki/Wikipedia:Portada) people can find more documentation about your project.
+Нажмите «СТАРТ».
 
-## Acknowledgments
+Тараканы начнут двигаться к финишу.
 
-_Mention all those who helped you build the project, inspired you etc._
+Победитель определяется автоматически, его имя появится в label3.
 
-* [Linus Torvalds](https://github.com/torvalds)
-* [Dan Abramov](https://github.com/gaearon)
+Кнопка «сброс» возвращает тараканов на старт и очищает счётчики.
 
-## License
-Describe the project [license](https://choosealicense.com/) agreements.
+Использование
+Элементы на форме
+Элемент	Назначение
+textBox1, textBox2	Ввод имён игроков
+label1, label2	Пройденный путь (координата X) каждого таракана
+label3	Сообщение о победителе
+pictureBox1, pictureBox2	Изображения тараканов
+panel1	Беговая дорожка (фон совпадает с фоном картинок)
+button1	«СТАРТ»
+button2	«сброс»
+timer1	Таймер движения (Interval = 50, Enabled = True)
+Правила игры
+Введите имена обоих игроков в поля TextBox.
+
+Нажмите «СТАРТ» — тараканы начнут бежать.
+
+Каждый тик таймера таракан сдвигается вправо на случайное число от 0 до 7.
+
+Побеждает тот, кто первым достигнет координаты финиша (≈ 882).
+
+Кнопка «сброс» возвращает тараканов на старт и обнуляет счётчики.
+
+Как это работает
+Глобальные переменные
+
+<img width="164" height="57" alt="image" src="https://github.com/user-attachments/assets/49c6be81-e35d-4f36-b039-ec69f47bb15f" />
+
+flag1 — контроль игровой ситуации: 0 — тараканы стоят, ≠ 0 — бегут.
+
+x1, x2 — горизонтальные координаты тараканов.
+
+name1, name2 — имена игроков из TextBox.
+
+Загрузка формы
+
+<img width="319" height="140" alt="image" src="https://github.com/user-attachments/assets/df32d913-f076-4f8a-84d2-f01f3bc09bf5" />
+
+Кнопка «сброс»
+
+<img width="361" height="157" alt="image" src="https://github.com/user-attachments/assets/11769f31-7084-4e0a-8c90-4e1cb2bc528a" />
+
+Кнопка «СТАРТ»
+
+<img width="387" height="179" alt="image" src="https://github.com/user-attachments/assets/0b923c78-a011-4631-b8cc-b1e9359882a3" />
+
+Движение тараканов (timer1_Tick)
+
+<img width="397" height="579" alt="image" src="https://github.com/user-attachments/assets/f0f48ec6-f1b4-4e21-9119-21175b8869c4" />
+
+Координата финиша (882) определяется по свойству Location.X у pictureBox1, сдвинутого до конца вправо. У вас это значение может быть другим — подставьте своё.
+
+Настройки таймера
+Свойство	Значение
+GenerateMember	True
+Enabled	True
+Interval	50 (по умолчанию 100 — один тик в секунду; уменьшите, если тараканы бегут медленно)
+Структура проекта
+text
+CockroachRaces/
+├── Form1.cs          — логика игры
+├── Form1.Designer.cs — дизайнер формы
+├── Program.cs        — точка входа
+└── Resources/        — изображения тараканов
+Технологии
+C# — язык программирования
+
+.NET Framework / Windows Forms — платформа и GUI
+
+Visual Studio 2019/2022 — среда разработки
+
+Публикация
+Чтобы запустить игру на другом компьютере без Visual Studio:
+
+Переключите конфигурацию решения с Debug на Release.
+
+В меню выберите «Сборка» → «Опубликовать».
+
+Выберите «Папка» и укажите путь.
+
+После публикации получите папку с .exe и зависимостями — её можно перенести на любой ПК с Windows и запустить.
+
+Документация
+Документация по Windows Forms
+
+Руководство по C#
+
+Благодарности
+Вдохновение — учебная практическая работа по Windows Forms.
+Примеры работы с MessageBox, Random, Timer взяты из официальной документации Microsoft.
